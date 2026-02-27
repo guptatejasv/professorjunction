@@ -17,6 +17,7 @@ export interface Category {
   icon: string;
   color: string;
   description?: string;
+  pdfCount: number;
 }
 
 export interface Bookmark {

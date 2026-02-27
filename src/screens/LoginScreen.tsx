@@ -53,8 +53,8 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
           style={styles.headerGradient}
         >
           <View style={styles.headerContent}>
-            <Icon name="book-open-variant" size={60} color="#FFFFFF" />
-            <Text style={styles.appTitle}>Professor Junction</Text>
+            <Icon name="book-open-variant" size={40} color="#FFFFFF" />
+            <Text style={styles.appTitle}>PROFESSOR JUNCTION</Text>
             <Text style={styles.appSubtitle}>Your Educational Hub</Text>
           </View>
         </LinearGradient>
@@ -120,11 +120,11 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   headerGradient: {
-    paddingVertical: 50,
+    paddingVertical: 30,
     paddingHorizontal: 24,
     alignItems: 'center',
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    // borderBottomLeftRadius: 24,
+    // borderBottomRightRadius: 24,
     elevation: 8,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   appTitle: {
-    fontSize: 28,
+    fontSize: 22,
     fontWeight: '700',
     color: '#FFFFFF',
     marginTop: 12,

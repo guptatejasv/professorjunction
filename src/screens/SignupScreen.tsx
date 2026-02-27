@@ -65,9 +65,11 @@ const SignupScreen: React.FC<SignupScreenProps> = ({ navigation }) => {
           style={styles.headerGradient}
         >
           <View style={styles.headerContent}>
-            <Icon name="pencil-plus" size={50} color="#FFFFFF" />
-            <Text style={styles.appTitle}>Create Account</Text>
-            <Text style={styles.appSubtitle}>Join Professor Junction</Text>
+            {/* <Icon name="pencil-plus" size={50} color="#FFFFFF" /> */}
+            <Text style={styles.appTitle}>Create an Account</Text>
+            <Text style={styles.appSubtitle}>
+              Join Professor Junction today!
+            </Text>
           </View>
         </LinearGradient>
 
@@ -143,11 +145,11 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   headerGradient: {
-    paddingVertical: 40,
+    paddingVertical: 30,
     paddingHorizontal: 24,
     alignItems: 'center',
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    // borderBottomLeftRadius: 24,
+    // borderBottomRightRadius: 24,
     elevation: 8,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },

@@ -4,44 +4,50 @@ export const categories: Category[] = [
   {
     id: '1',
     name: 'UPSC',
-    icon: 'calculator',
+    icon: 'account-tie', // Civil services / officers
     color: '#FF6B6B',
-    description: 'Math resources and guides',
+    description: 'UPSC preparation resources',
+    pdfCount: 20,
   },
   {
     id: '2',
     name: 'UPPCS',
-    icon: 'beaker',
+    icon: 'bank', // State services / administration
     color: '#4ECDC4',
-    description: 'Physics concepts and experiments',
+    description: 'UPPCS exam materials',
+    pdfCount: 23,
   },
   {
     id: '3',
     name: 'UGC-NET',
-    icon: 'flask',
+    icon: 'school', // Education / academics
     color: '#FFE66D',
-    description: 'Chemistry fundamentals',
+    description: 'UGC-NET subject-wise PDFs',
+    pdfCount: 30,
   },
   {
     id: '4',
     name: 'GATE',
-    icon: 'leaf',
+    icon: 'cogs', // Engineering / technical
     color: '#95E1D3',
-    description: 'Biology and life sciences',
+    description: 'GATE engineering concepts',
+    pdfCount: 32,
   },
   {
     id: '5',
     name: 'UP Police',
-    icon: 'code',
+    icon: 'police-badge', // Law enforcement
     color: '#6C5CE7',
-    description: 'Programming and CS concepts',
+    description: 'UP Police exam preparation',
+    pdfCount: 43,
   },
   {
     id: '6',
     name: 'SSC',
-    icon: 'book',
+    icon: 'clipboard-text', // Exams / papers
     color: '#A29BFE',
-    description: 'Literature and language',
+    description: 'SSC exam study material',
+    pdfCount: 55,
   },
 ];
 

@@ -39,7 +39,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
         style={styles.gradient}
       >
         <View style={styles.iconContainer}>
-          <Icon name={category.icon} size={40} color="#FFFFFF" />
+          <Icon name={category.icon} size={30} color="#FFFFFF" />
         </View>
 
         <Text style={styles.categoryName}>{category.name}</Text>
@@ -56,6 +56,7 @@ const styles = StyleSheet.create({
   container: {
     width: (Dimensions.get('window').width - 48) / 2,
     marginBottom: 16,
+    // backgroundColor: 'red',
   },
   gradient: {
     paddingVertical: 24,
@@ -63,8 +64,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    minHeight: 180,
-    elevation: 4,
+    minHeight: 160,
+    // elevation: 4,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.15,
@@ -72,8 +73,8 @@ const styles = StyleSheet.create({
   },
   iconContainer: {
     marginBottom: 12,
-    width: 60,
-    height: 60,
+    width: 50,
+    height: 50,
     borderRadius: 30,
     backgroundColor: 'rgba(255, 255, 255, 0.3)',
     justifyContent: 'center',

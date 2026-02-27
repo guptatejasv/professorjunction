@@ -39,9 +39,9 @@ const ModernButton: React.FC<ModernButtonProps> = ({
     };
 
     const sizeStyles = {
-      small: { paddingVertical: 10, paddingHorizontal: 16 },
+      small: { paddingVertical: 8, paddingHorizontal: 16 },
       medium: { paddingVertical: 14, paddingHorizontal: 24 },
-      large: { paddingVertical: 18, paddingHorizontal: 32 },
+      large: { paddingVertical: 8, paddingHorizontal: 32 },
     };
 
     return { ...baseStyle, ...sizeStyles[size], ...style };

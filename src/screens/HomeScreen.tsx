@@ -46,7 +46,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         >
           <View style={styles.headerContent}>
             <View>
-              <Text style={styles.greeting}>Welcome, {user?.name}! 👋</Text>
+              <Text style={styles.greeting}>Hi,{user?.name}! 👋</Text>
               <Text style={styles.subGreeting}>
                 Explore your learning journey today
               </Text>
@@ -122,7 +122,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
               <CategoryCard
                 key={category.id}
                 category={category}
-                itemCount={categoryCount[category.name] || 0}
+                itemCount={category.pdfCount || 0}
                 onPress={() => navigation.navigate('Category', { category })}
               />
             ))}
@@ -145,10 +145,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   headerGradient: {
-    paddingHorizontal: 24,
-    paddingVertical: 24,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
     elevation: 8,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
@@ -188,7 +186,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
-    elevation: 4,
+    // elevation: 4,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -201,7 +199,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   sectionContainer: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 18,
   },
   sectionHeader: {
     flexDirection: 'row',
