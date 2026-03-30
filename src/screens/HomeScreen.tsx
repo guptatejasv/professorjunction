@@ -122,7 +122,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
               <CategoryCard
                 key={category.id}
                 category={category}
-                itemCount={category.pdfCount || 0}
+                itemCount={categoryCount[category.name] || 0}
                 onPress={() => navigation.navigate('Category', { category })}
               />
             ))}
