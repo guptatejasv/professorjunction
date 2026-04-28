@@ -46,7 +46,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         >
           <View style={styles.headerContent}>
             <View>
-              <Text style={styles.greeting}>Hi,{user?.name}! 👋</Text>
+              <Text style={styles.greeting}>Hi,{user?.name}!</Text>
               <Text style={styles.subGreeting}>
                 Explore your learning journey today
               </Text>

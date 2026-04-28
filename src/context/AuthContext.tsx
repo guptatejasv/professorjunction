@@ -6,11 +6,21 @@ import React, {
   ReactNode,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import apiClient from '../services/api';
 
 interface User {
   id: string;
   email: string;
   name: string;
+  phone?: string;
+  studentId?: string;
+  course?: string;
+  department?: string;
+  semester?: string;
+  totalHours?: number;
+  attendancePercentage?: number;
+  points?: number;
+  level?: number;
 }
 
 interface AuthContextType {
@@ -18,8 +28,9 @@ interface AuthContextType {
   isLoading: boolean;
   isSignout: boolean;
   userToken: string | null;
+  error: string | null;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string, name: string) => Promise<void>;
+  signUp: (data: any) => Promise<void>;
   signOut: () => Promise<void>;
   restoreToken: () => Promise<void>;
 }
@@ -33,64 +44,59 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
   const [isLoading, setIsLoading] = useState(true);
   const [isSignout, setIsSignout] = useState(false);
   const [userToken, setUserToken] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const authContext: AuthContextType = {
     user,
     isLoading,
     isSignout,
     userToken,
+    error,
     signIn: async (email: string, password: string) => {
       try {
         setIsLoading(true);
-        // Simulate API call
-        await new Promise<void>(resolve => setTimeout(resolve, 1000));
+        setError(null);
 
-        if (password.length < 6) {
-          throw new Error('Password must be at least 6 characters');
+        const response = await apiClient.login(email, password);
+
+        if (response.success) {
+          const userData: User = response.data.user;
+          await AsyncStorage.setItem('user', JSON.stringify(userData));
+          setUser(userData);
+          setUserToken(response.data.tokens?.accessToken);
+          setIsSignout(false);
+        } else {
+          throw new Error(response.message || 'Login failed');
         }
-
-        const userData: User = {
-          id: Math.random().toString(36).substr(2, 9),
-          email,
-          name: email.split('@')[0],
-        };
-
-        const token = 'token_' + Math.random().toString(36);
-        await AsyncStorage.setItem('user', JSON.stringify(userData));
-        await AsyncStorage.setItem('userToken', token);
-        setUser(userData);
-        setUserToken(token);
-        setIsSignout(false);
-      } catch (error) {
-        throw error;
+      } catch (err: any) {
+        const errorMessage = err.message || 'Login failed. Please try again.';
+        setError(errorMessage);
+        throw new Error(errorMessage);
       } finally {
         setIsLoading(false);
       }
     },
-    signUp: async (email: string, password: string, name: string) => {
+    signUp: async (data: any) => {
       try {
         setIsLoading(true);
-        // Simulate API call
-        await new Promise<void>(resolve => setTimeout(resolve, 1000));
+        setError(null);
 
-        if (password.length < 6) {
-          throw new Error('Password must be at least 6 characters');
+        const response = await apiClient.register(data);
+
+        if (response.success) {
+          const userData: User = response.data.user;
+          await AsyncStorage.setItem('user', JSON.stringify(userData));
+          setUser(userData);
+          setUserToken(response.data.tokens?.accessToken);
+          setIsSignout(false);
+        } else {
+          throw new Error(response.message || 'Registration failed');
         }
-
-        const userData: User = {
-          id: Math.random().toString(36).substr(2, 9),
-          email,
-          name,
-        };
-
-        const token = 'token_' + Math.random().toString(36);
-        await AsyncStorage.setItem('user', JSON.stringify(userData));
-        await AsyncStorage.setItem('userToken', token);
-        setUser(userData);
-        setUserToken(token);
-        setIsSignout(false);
-      } catch (error) {
-        throw error;
+      } catch (err: any) {
+        const errorMessage =
+          err.message || 'Registration failed. Please try again.';
+        setError(errorMessage);
+        throw new Error(errorMessage);
       } finally {
         setIsLoading(false);
       }
@@ -98,20 +104,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     signOut: async () => {
       try {
         setIsLoading(true);
+        await apiClient.logout();
         await AsyncStorage.removeItem('user');
-        await AsyncStorage.removeItem('userToken');
         setUser(null);
         setUserToken(null);
         setIsSignout(true);
-      } catch (error) {
-        throw error;
+      } catch (err: any) {
+        console.error('Logout error:', err);
       } finally {
         setIsLoading(false);
       }
     },
     restoreToken: async () => {
       try {
-        const userToken = await AsyncStorage.getItem('userToken');
+        const userToken = await AsyncStorage.getItem('accessToken');
         const userData = await AsyncStorage.getItem('user');
 
         if (userToken && userData) {
@@ -122,7 +128,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
           setIsSignout(true);
         }
       } catch (error) {
-        console.log(error);
+        console.log('Token restore error:', error);
         setIsSignout(true);
       } finally {
         setIsLoading(false);

@@ -13,6 +13,10 @@ import BookmarksScreen from '../screens/BookmarksScreen';
 import DownloadsScreen from '../screens/DownloadsScreen';
 import PDFViewerScreen from '../screens/PDFViewerScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import ChatScreen from '../screens/ChatScreen';
+import AttendanceScreen from '../screens/AttendanceScreen';
+import CurrentAffairsScreen from '../screens/CurrentAffairsScreen';
+import LeaderboardScreen from '../screens/LeaderboardScreen';
 import { useAuth } from '../context/AuthContext';
 
 const Stack = createNativeStackNavigator();
@@ -110,7 +114,7 @@ const AppNavigator = () => (
         paddingBottom: 8,
       },
       tabBarLabelStyle: {
-        fontSize: 11,
+        fontSize: 10,
         fontWeight: '600',
         marginTop: 4,
       },
@@ -127,32 +131,42 @@ const AppNavigator = () => (
       }}
     />
     <Tab.Screen
-      name="Search"
-      component={SearchStackNavigator}
+      name="Attendance"
+      component={AttendanceScreen}
       options={{
-        tabBarLabel: 'Search',
+        tabBarLabel: 'Attendance',
         tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-          <Icon name="magnify" size={size} color={color} />
+          <Icon name="map-marker" size={size} color={color} />
         ),
       }}
     />
     <Tab.Screen
-      name="Bookmarks"
-      component={BookmarkStackNavigator}
+      name="Chat"
+      component={ChatScreen}
       options={{
-        tabBarLabel: 'Bookmarks',
+        tabBarLabel: 'Chat',
         tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-          <Icon name="bookmark" size={size} color={color} />
+          <Icon name="robot" size={size} color={color} />
         ),
       }}
     />
     <Tab.Screen
-      name="Downloads"
-      component={DownloadStackNavigator}
+      name="News"
+      component={CurrentAffairsScreen}
       options={{
-        tabBarLabel: 'Downloads',
+        tabBarLabel: 'News',
         tabBarIcon: ({ color, size }: { color: string; size: number }) => (
-          <Icon name="download" size={size} color={color} />
+          <Icon name="newspaper" size={size} color={color} />
+        ),
+      }}
+    />
+    <Tab.Screen
+      name="Leaderboard"
+      component={LeaderboardScreen}
+      options={{
+        tabBarLabel: 'Rankings',
+        tabBarIcon: ({ color, size }: { color: string; size: number }) => (
+          <Icon name="trophy" size={size} color={color} />
         ),
       }}
     />
